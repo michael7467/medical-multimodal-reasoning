@@ -24,6 +24,29 @@ PLIP features ───► closest knowledge snippets ┴─► vote + agreement
                                                          └─► abstain if confidence < threshold
 ```
 
+## Highlights
+
+- **Honest evaluation:** every model is tested on an **independent patient cohort** (CRC-VAL-HE-7K), not only on patches from the training dataset.
+- **Robustness under stain shift:** performance is measured under increasing synthetic H&E stain perturbation, a common cause of failure when a model moves to a new hospital.
+- **Knows when it does not know:** the reasoning module abstains when the retrieved evidence disagrees, and reports accuracy against coverage (risk–coverage curve).
+- **Answers with evidence:** every answer cites similar reference cases [C#] and text descriptions [K#]. An optional LLM only rephrases the evidence; it never makes the decision.
+- **Reproducible:** one command (`mmr all`), fixed seeds, unit tests that run without a GPU, and a Colab notebook.
+
+## Key results
+
+Run with the default sample (300 training, 100 test and 150 external patches per class, seed 0).
+
+| | ResNet-50 (ImageNet) | PLIP | Phikon (pathology) |
+|---|---|---|---|
+| Linear-probe accuracy, in-domain test | 93.0% | 97.1% | **99.0%** |
+| Linear-probe accuracy, external cohort | 85.0% | 87.3% | **92.6%** |
+| Drop from test to external | 8.0 pp | 9.9 pp | **6.4 pp** |
+| Drop under strongest stain perturbation (0.4) | 7.4 pp | | **4.1 pp** |
+
+- Pathology-specific pretraining was associated with higher accuracy on unseen patients and a smaller drop under stain shift, but every model still lost accuracy under shift.
+- PLIP zero-shot reached 55.4% (test) and 64.0% (external) without any training (chance: 11.1%), far below the supervised probes.
+- With abstention, the evidence-grounded reasoner answered 88.4% of external cases with 97.3% accuracy, against 92.6% when answering every case.
+
 ## Data
 
 - **NCT-CRC-HE-100K**: 100,000 colorectal H&E patches (224×224, 0.5 µm/px) in 9 tissue classes. Used for training and the in-domain test set.
@@ -97,19 +120,67 @@ Tables and figures are written to `results/`.
 
 ### Linear probe
 
-_To be filled in after running the pipeline._
+| Model | Split | Accuracy | Balanced accuracy | Macro F1 |
+|---|---|---|---|---|
+| ResNet-50 | test | 0.930 | 0.930 | 0.931 |
+| ResNet-50 | external | 0.850 | 0.850 | 0.851 |
+| Phikon | test | **0.990** | **0.990** | **0.990** |
+| Phikon | external | **0.926** | **0.926** | **0.926** |
+| PLIP | test | 0.971 | 0.971 | 0.971 |
+| PLIP | external | 0.873 | 0.873 | 0.871 |
+
+Confusion matrices are in `results/confusion/`.
 
 ### Zero-shot
 
-_To be filled in after running the pipeline._
+| Method | Split | Accuracy | Macro F1 |
+|---|---|---|---|
+| PLIP zero-shot | test | 0.554 | 0.563 |
+| PLIP zero-shot | external | 0.640 | 0.632 |
+
+Chance level for 9 balanced classes is 0.111.
 
 ### Stain robustness
 
-_To be filled in after running the pipeline._
+![Accuracy under increasing stain perturbation](results/stain_robustness.png)
+
+Accuracy on the in-domain test set under increasing HED stain perturbation:
+
+| Strength | 0.0 | 0.1 | 0.2 | 0.3 | 0.4 |
+|---|---|---|---|---|---|
+| ResNet-50 | 0.930 | 0.930 | 0.919 | 0.890 | 0.856 |
+| Phikon | **0.990** | **0.984** | **0.978** | **0.964** | **0.949** |
+
+At the strongest perturbation, ResNet-50 lost 7.4 points and Phikon 4.1.
+
+![Examples of stain perturbation](results/stain_examples.png)
 
 ### Evidence-grounded reasoning
 
-_To be filled in after running the pipeline._
+![Risk-coverage curve](results/risk_coverage.png)
+
+| Split | Threshold | Coverage | Accuracy on answered cases |
+|---|---|---|---|
+| test | 0.0 (answer all) | 100.0% | 99.1% |
+| test | 0.9 | 98.0% | 99.8% |
+| external | 0.0 (answer all) | 100.0% | 92.6% |
+| external | 0.8 | 93.2% | 95.3% |
+| external | 0.9 | 88.4% | 97.3% |
+| external | image and text agree | 52.3% | 94.1% |
+
+Abstaining on low-confidence cases trades coverage for accuracy: on the external cohort, skipping the 12% least confident cases raised accuracy from 92.6% to 97.3%. Requiring agreement between image retrieval and text knowledge was too strict: it halved coverage without a gain in accuracy. Full tables are in `results/reasoning.md`, example answers in `results/reasoning_examples_external.md`.
+
+Example answer (format):
+
+```
+Answer: MUC   Confidence: 0.86
+4 of the 5 most similar reference cases are MUC [C1, C2, C4, C5].
+The closest text description refers to smooth muscle [K6], so the answer should be checked.
+```
+
+### Attention maps
+
+![Phikon attention maps, one example per class](results/attention_phikon_test.png)
 
 ## Limitations
 
@@ -118,6 +189,13 @@ _To be filled in after running the pipeline._
 - **Synthetic stain shift.** HED perturbation approximates, but does not replace, real scanner and staining differences between hospitals.
 - **Small knowledge base.** The text snippets in part C are short, general histology descriptions written for this project.
 - **Subsampling.** Results use a balanced sample, not the full datasets, and vary with the random seed.
+
+## Next steps
+
+- Move from patches to **whole-slide images** with attention-based multiple instance learning.
+- Test on **real multi-centre data** instead of synthetic stain shift, and compare with stain normalisation and stain augmentation.
+- **Calibrate** confidence scores (for example temperature scaling) before using them for abstention.
+- Add more pathology foundation models (for example UNI or CONCH) to the benchmark.
 
 ## Project structure
 

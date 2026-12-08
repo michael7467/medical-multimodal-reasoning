@@ -1,0 +1,338 @@
+[
+  {
+    "image": "/kaggle/working/medical-multimodal-reasoning/data/test/DEB/NCT_CRC_HE_100K_00342.png",
+    "true": "DEB",
+    "question": "Which tissue type is shown in this H&E image patch?",
+    "label": "DEB",
+    "confidence": 1.0,
+    "abstained": false,
+    "text_agrees": false,
+    "explanation": "The patch most likely shows debris (DEB), with confidence 1.00. 5 of the 5 most similar reference cases are DEB [C1, C2, C3, C4, C5]. However, the closest text description refers to cancer-associated stroma [K8], so the answer should be checked.",
+    "cases": [
+      {
+        "id": "C1",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00019.png",
+        "similarity": 0.8344959616661072
+      },
+      {
+        "id": "C2",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00202.png",
+        "similarity": 0.8269616365432739
+      },
+      {
+        "id": "C3",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00011.png",
+        "similarity": 0.8242120742797852
+      },
+      {
+        "id": "C4",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00233.png",
+        "similarity": 0.8229262828826904
+      },
+      {
+        "id": "C5",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00012.png",
+        "similarity": 0.8165938854217529
+      }
+    ],
+    "snippets": [
+      {
+        "id": "K8",
+        "label": "STR",
+        "text": "Cancer-associated stroma is connective tissue around a tumour, with spindle-shaped fibroblasts and pink collagen fibres.",
+        "similarity": 0.27005672454833984
+      },
+      {
+        "id": "K3",
+        "label": "DEB",
+        "text": "Debris consists of necrotic material and cell fragments, with scattered nuclear fragments and no organised tissue architecture.",
+        "similarity": 0.2594788372516632
+      }
+    ]
+  },
+  {
+    "image": "/kaggle/working/medical-multimodal-reasoning/data/test/MUS/NCT_CRC_HE_100K_00370.png",
+    "true": "MUS",
+    "question": "Which tissue type is shown in this H&E image patch?",
+    "label": "MUS",
+    "confidence": 1.0,
+    "abstained": false,
+    "text_agrees": false,
+    "explanation": "The patch most likely shows smooth muscle (MUS), with confidence 1.00. 5 of the 5 most similar reference cases are MUS [C1, C2, C3, C4, C5]. However, the closest text description refers to cancer-associated stroma [K8], so the answer should be checked.",
+    "cases": [
+      {
+        "id": "C1",
+        "label": "MUS",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUS/NCT_CRC_HE_100K_00011.png",
+        "similarity": 0.9152886867523193
+      },
+      {
+        "id": "C2",
+        "label": "MUS",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUS/NCT_CRC_HE_100K_00238.png",
+        "similarity": 0.8821459412574768
+      },
+      {
+        "id": "C3",
+        "label": "MUS",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUS/NCT_CRC_HE_100K_00088.png",
+        "similarity": 0.8693980574607849
+      },
+      {
+        "id": "C4",
+        "label": "MUS",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUS/NCT_CRC_HE_100K_00115.png",
+        "similarity": 0.8680865168571472
+      },
+      {
+        "id": "C5",
+        "label": "MUS",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUS/NCT_CRC_HE_100K_00272.png",
+        "similarity": 0.8463133573532104
+      }
+    ],
+    "snippets": [
+      {
+        "id": "K8",
+        "label": "STR",
+        "text": "Cancer-associated stroma is connective tissue around a tumour, with spindle-shaped fibroblasts and pink collagen fibres.",
+        "similarity": 0.27242061495780945
+      },
+      {
+        "id": "K6",
+        "label": "MUS",
+        "text": "Smooth muscle shows elongated cells with cigar-shaped nuclei and pink cytoplasm, arranged in parallel bundles.",
+        "similarity": 0.26033008098602295
+      }
+    ]
+  },
+  {
+    "image": "/kaggle/working/medical-multimodal-reasoning/data/test/MUC/NCT_CRC_HE_100K_00358.png",
+    "true": "MUC",
+    "question": "Which tissue type is shown in this H&E image patch?",
+    "label": "MUC",
+    "confidence": 1.0,
+    "abstained": false,
+    "text_agrees": true,
+    "explanation": "The patch most likely shows mucus (MUC), with confidence 1.00. 5 of the 5 most similar reference cases are MUC [C1, C2, C3, C4, C5]. The image also matches the description: \"Mucus appears as pale, mostly acellular material with a wispy or stringy texture.\" [K5].",
+    "cases": [
+      {
+        "id": "C1",
+        "label": "MUC",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUC/NCT_CRC_HE_100K_00086.png",
+        "similarity": 0.9530549049377441
+      },
+      {
+        "id": "C2",
+        "label": "MUC",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUC/NCT_CRC_HE_100K_00257.png",
+        "similarity": 0.9420604705810547
+      },
+      {
+        "id": "C3",
+        "label": "MUC",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUC/NCT_CRC_HE_100K_00144.png",
+        "similarity": 0.9280874133110046
+      },
+      {
+        "id": "C4",
+        "label": "MUC",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUC/NCT_CRC_HE_100K_00296.png",
+        "similarity": 0.9251333475112915
+      },
+      {
+        "id": "C5",
+        "label": "MUC",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/MUC/NCT_CRC_HE_100K_00060.png",
+        "similarity": 0.8943797945976257
+      }
+    ],
+    "snippets": [
+      {
+        "id": "K5",
+        "label": "MUC",
+        "text": "Mucus appears as pale, mostly acellular material with a wispy or stringy texture.",
+        "similarity": 0.25779926776885986
+      },
+      {
+        "id": "K8",
+        "label": "STR",
+        "text": "Cancer-associated stroma is connective tissue around a tumour, with spindle-shaped fibroblasts and pink collagen fibres.",
+        "similarity": 0.25581634044647217
+      }
+    ]
+  },
+  {
+    "image": "/kaggle/working/medical-multimodal-reasoning/data/test/DEB/NCT_CRC_HE_100K_00376.png",
+    "true": "DEB",
+    "question": "Which tissue type is shown in this H&E image patch?",
+    "label": "DEB",
+    "confidence": 1.0,
+    "abstained": false,
+    "text_agrees": true,
+    "explanation": "The patch most likely shows debris (DEB), with confidence 1.00. 5 of the 5 most similar reference cases are DEB [C1, C2, C3, C4, C5]. The image also matches the description: \"Debris consists of necrotic material and cell fragments, with scattered nuclear fragments and no organised tissue architecture.\" [K3].",
+    "cases": [
+      {
+        "id": "C1",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00149.png",
+        "similarity": 0.8522092700004578
+      },
+      {
+        "id": "C2",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00175.png",
+        "similarity": 0.8256377577781677
+      },
+      {
+        "id": "C3",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00185.png",
+        "similarity": 0.813277542591095
+      },
+      {
+        "id": "C4",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00189.png",
+        "similarity": 0.7895526885986328
+      },
+      {
+        "id": "C5",
+        "label": "DEB",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/DEB/NCT_CRC_HE_100K_00054.png",
+        "similarity": 0.7777930498123169
+      }
+    ],
+    "snippets": [
+      {
+        "id": "K3",
+        "label": "DEB",
+        "text": "Debris consists of necrotic material and cell fragments, with scattered nuclear fragments and no organised tissue architecture.",
+        "similarity": 0.2656291723251343
+      },
+      {
+        "id": "K9",
+        "label": "TUM",
+        "text": "Colorectal adenocarcinoma shows irregular, crowded glands with enlarged, dark nuclei and loss of normal crypt architecture.",
+        "similarity": 0.24043789505958557
+      }
+    ]
+  },
+  {
+    "image": "/kaggle/working/medical-multimodal-reasoning/data/test/ADI/NCT_CRC_HE_100K_00336.png",
+    "true": "ADI",
+    "question": "Which tissue type is shown in this H&E image patch?",
+    "label": "ADI",
+    "confidence": 1.0,
+    "abstained": false,
+    "text_agrees": true,
+    "explanation": "The patch most likely shows adipose tissue (ADI), with confidence 1.00. 5 of the 5 most similar reference cases are ADI [C1, C2, C3, C4, C5]. The image also matches the description: \"Adipose tissue consists of large, empty-looking fat cells with thin membranes and small nuclei pushed to the cell edge.\" [K1].",
+    "cases": [
+      {
+        "id": "C1",
+        "label": "ADI",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/ADI/NCT_CRC_HE_100K_00204.png",
+        "similarity": 0.8372048139572144
+      },
+      {
+        "id": "C2",
+        "label": "ADI",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/ADI/NCT_CRC_HE_100K_00071.png",
+        "similarity": 0.8318362832069397
+      },
+      {
+        "id": "C3",
+        "label": "ADI",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/ADI/NCT_CRC_HE_100K_00021.png",
+        "similarity": 0.8004103899002075
+      },
+      {
+        "id": "C4",
+        "label": "ADI",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/ADI/NCT_CRC_HE_100K_00001.png",
+        "similarity": 0.7857692241668701
+      },
+      {
+        "id": "C5",
+        "label": "ADI",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/ADI/NCT_CRC_HE_100K_00182.png",
+        "similarity": 0.7804621458053589
+      }
+    ],
+    "snippets": [
+      {
+        "id": "K1",
+        "label": "ADI",
+        "text": "Adipose tissue consists of large, empty-looking fat cells with thin membranes and small nuclei pushed to the cell edge.",
+        "similarity": 0.2854272425174713
+      },
+      {
+        "id": "K8",
+        "label": "STR",
+        "text": "Cancer-associated stroma is connective tissue around a tumour, with spindle-shaped fibroblasts and pink collagen fibres.",
+        "similarity": 0.26522132754325867
+      }
+    ]
+  },
+  {
+    "image": "/kaggle/working/medical-multimodal-reasoning/data/test/STR/NCT_CRC_HE_100K_00361.png",
+    "true": "STR",
+    "question": "Which tissue type is shown in this H&E image patch?",
+    "label": "STR",
+    "confidence": 1.0,
+    "abstained": false,
+    "text_agrees": true,
+    "explanation": "The patch most likely shows cancer-associated stroma (STR), with confidence 1.00. 5 of the 5 most similar reference cases are STR [C1, C2, C3, C4, C5]. The image also matches the description: \"Cancer-associated stroma is connective tissue around a tumour, with spindle-shaped fibroblasts and pink collagen fibres.\" [K8].",
+    "cases": [
+      {
+        "id": "C1",
+        "label": "STR",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/STR/NCT_CRC_HE_100K_00073.png",
+        "similarity": 0.9202849864959717
+      },
+      {
+        "id": "C2",
+        "label": "STR",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/STR/NCT_CRC_HE_100K_00090.png",
+        "similarity": 0.9038293957710266
+      },
+      {
+        "id": "C3",
+        "label": "STR",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/STR/NCT_CRC_HE_100K_00026.png",
+        "similarity": 0.8836501240730286
+      },
+      {
+        "id": "C4",
+        "label": "STR",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/STR/NCT_CRC_HE_100K_00121.png",
+        "similarity": 0.8777420520782471
+      },
+      {
+        "id": "C5",
+        "label": "STR",
+        "path": "/kaggle/working/medical-multimodal-reasoning/data/train/STR/NCT_CRC_HE_100K_00223.png",
+        "similarity": 0.8774085640907288
+      }
+    ],
+    "snippets": [
+      {
+        "id": "K8",
+        "label": "STR",
+        "text": "Cancer-associated stroma is connective tissue around a tumour, with spindle-shaped fibroblasts and pink collagen fibres.",
+        "similarity": 0.28609853982925415
+      },
+      {
+        "id": "K6",
+        "label": "MUS",
+        "text": "Smooth muscle shows elongated cells with cigar-shaped nuclei and pink cytoplasm, arranged in parallel bundles.",
+        "similarity": 0.24539777636528015
+      }
+    ]
+  }
+]

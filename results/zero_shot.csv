@@ -1,0 +1,3 @@
+method,split,accuracy,balanced_accuracy,macro_f1
+PLIP zero-shot,test,0.5544444444444444,0.5544444444444445,0.5629713267162052
+PLIP zero-shot,external,0.64,0.6399999999999999,0.631731479431503
